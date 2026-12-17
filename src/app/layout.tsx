@@ -62,6 +62,9 @@ export default function RootLayout({
         {/* Google Search Console Verification */}
         <meta name="google-site-verification" content="wOFjHqwzvXVXcQ9xP0zeZCMDoj0s30z23U8QL10Avuc" />
 
+        {/* Bing Webmaster Tools Verification */}
+        <meta name="msvalidate.01" content="70CB843DE11B3C19FE55A4519ACFB08B" />
+
         {/* Favicon - Force override Vercel default */}
         <link rel="icon" href="/favicon.png?v=2" type="image/png" />
         <link rel="shortcut icon" href="/favicon.png?v=2" />
