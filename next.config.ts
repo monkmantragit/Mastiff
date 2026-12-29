@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { DUPLICATE_SERVICE_REDIRECTS, DUPLICATE_STATIC_SERVICE_REDIRECTS } from "./src/lib/service-redirects";
+import { LEGACY_REDIRECTS } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
   // Enable production optimizations
@@ -173,6 +174,12 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Old URLs that returned 404. Case-only renames live in src/middleware.ts.
+      ...Object.entries(LEGACY_REDIRECTS).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
       // Duplicate CMS service pages -> the Bangalore page that targets the same queries.
       ...Object.entries(DUPLICATE_SERVICE_REDIRECTS).map(([slug, destination]) => ({
         source: `/services/${slug}`,

@@ -8,7 +8,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
-      allow: '/',
+      // CMS images (og:image, article schema) are served from /api/assets/.
+      allow: ['/', '/api/assets/'],
       disallow: ['/api/'],
     },
     sitemap: 'https://www.whitemassif.com/sitemap.xml',
